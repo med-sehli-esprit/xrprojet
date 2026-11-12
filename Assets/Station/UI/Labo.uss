@@ -1,0 +1,90 @@
+.racine { flex-grow: 1; }
+Label { color: rgb(230, 238, 245); -unity-font-style: normal; }
+
+.objectifs {
+    position: absolute; left: 30px; top: 30px; padding: 14px 20px;
+    background-color: rgba(5, 10, 18, 0.55);
+    border-left-width: 2px; border-left-color: rgb(120, 200, 255);
+}
+.objectifs-titre { font-size: 20px; letter-spacing: 6px; color: rgb(120, 200, 255); margin-bottom: 6px; }
+.objectif { font-size: 24px; margin: 2px 0; color: rgb(200, 210, 220); }
+.objectif.fait { color: rgb(140, 255, 190); }
+.aide { font-size: 18px; margin-top: 8px; color: rgb(140, 155, 170); }
+
+.message {
+    position: absolute; top: 40px; left: 25%; right: 25%;
+    -unity-text-align: middle-center; white-space: normal;
+    font-size: 28px; padding: 14px 24px;
+    background-color: rgba(5, 10, 18, 0.7);
+    border-bottom-width: 1px; border-bottom-color: rgb(120, 200, 255);
+}
+
+.viseur {
+    position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
+    margin-left: -4px; margin-top: -4px; border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.resultat {
+    position: absolute; right: 30px; top: 30px; width: 640px; padding: 18px 24px;
+    background-color: rgba(5, 10, 18, 0.72);
+    border-right-width: 2px; border-right-color: rgb(255, 200, 110);
+}
+.resultat-titre { font-size: 28px; color: rgb(255, 205, 120); margin-bottom: 8px; white-space: normal; }
+.resultat-texte { font-size: 25px; white-space: normal; }
+
+.bas {
+    position: absolute; left: 0; right: 0; bottom: 50px;
+    align-items: center;
+}
+.invite {
+    font-size: 28px; padding: 12px 28px; letter-spacing: 1px;
+    background-color: rgba(5, 10, 18, 0.65);
+    border-width: 1px; border-color: rgba(120, 200, 255, 0.6); border-radius: 3px;
+}
+.puissance { align-items: center; margin-bottom: 14px; }
+.puissance-cadre {
+    width: 460px; height: 14px; border-width: 1px; border-color: rgb(120, 200, 255);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.puissance-remplissage { height: 100%; width: 0%; background-color: rgb(120, 200, 255); }
+.puissance-info { font-size: 22px; margin-top: 6px; }
+
+.cockpit {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    border-width: 70px; border-color: rgba(8, 10, 14, 0.92); border-radius: 160px;
+}
+.hud-amarrage {
+    position: absolute; right: 110px; bottom: 110px; padding: 18px 26px; width: 560px;
+    background-color: rgba(0, 12, 20, 0.55);
+    border-width: 1px; border-color: rgba(120, 200, 255, 0.5);
+}
+.hud-titre { font-size: 22px; letter-spacing: 8px; color: rgb(120, 200, 255); margin-bottom: 8px; }
+.hud-ligne { font-size: 26px; color: rgb(255, 140, 120); }
+.hud-ligne.ok { color: rgb(140, 255, 190); }
+.hud-etat { font-size: 32px; -unity-font-style: bold; margin-top: 8px; color: rgb(255, 140, 120); letter-spacing: 2px; }
+.hud-etat.ok { color: rgb(140, 255, 190); }
+
+.pause {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7); align-items: center; justify-content: center;
+}
+.pause-titre { font-size: 60px; letter-spacing: 20px; margin-bottom: 20px; }
+.pause-texte { font-size: 20px; margin: 4px; color: rgb(190, 200, 210); }
+
+.consignes {
+    position: absolute; left: 30px; top: 260px; width: 560px; padding: 18px 24px;
+    background-color: rgba(5, 10, 18, 0.78);
+    border-left-width: 4px; border-left-color: rgb(140, 255, 190);
+}
+.consignes-titre { font-size: 30px; letter-spacing: 3px; color: rgb(140, 255, 190); margin-bottom: 10px; white-space: normal; -unity-font-style: bold; }
+.consignes-texte { font-size: 24px; white-space: normal; line-height: 34px; }
+.hud-grand { font-size: 30px; -unity-font-style: bold; }
+.hud-petit { font-size: 18px; color: rgb(150, 170, 190); margin-top: 10px; }
+.barre-omega { height: 26px; margin-top: 8px; background-color: rgba(255, 120, 100, 0.25); border-width: 1px; border-color: rgb(120, 200, 255); }
+.zone-verte { position: absolute; left: 44%; width: 12%; top: 0; bottom: 0; background-color: rgba(140, 255, 190, 0.55); }
+.curseur-omega { position: absolute; left: 50%; width: 6px; margin-left: -3px; top: -4px; bottom: -4px; background-color: rgb(255, 255, 255); }
+.barre-vitesse { height: 18px; margin-top: 4px; background-color: rgba(0, 0, 0, 0.5); border-width: 1px; border-color: rgb(120, 200, 255); }
+.remplissage-vitesse { height: 100%; width: 0%; background-color: rgb(255, 130, 110); }
+.remplissage-vitesse.ok { background-color: rgb(140, 255, 190); }
+.limite-vitesse { position: absolute; left: 50%; width: 3px; top: -4px; bottom: -4px; background-color: rgb(255, 255, 255); }

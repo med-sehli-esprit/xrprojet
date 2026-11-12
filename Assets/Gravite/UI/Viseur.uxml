@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Viseur.uss" />
+    <!-- Petit point au centre de l'écran pour viser les boutons (picking-mode Ignore : il ne bloque pas les clics) -->
+    <ui:VisualElement class="ecran" picking-mode="Ignore">
+        <ui:VisualElement class="viseur" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

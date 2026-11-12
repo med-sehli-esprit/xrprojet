@@ -1,0 +1,21 @@
+.panneau {
+    flex-grow: 1; padding: 30px 50px; justify-content: center;
+    background-color: rgba(4, 12, 22, 0.8);
+    border-width: 4px; border-color: rgba(120, 200, 255, 0.6); border-radius: 8px;
+}
+Label { color: rgb(235, 242, 250); white-space: normal; }
+.titre { font-size: 150px; letter-spacing: 14px; -unity-font-style: bold; color: rgb(140, 210, 255); }
+.valeur { font-size: 100px; margin-top: 10px; }
+.mesure { font-size: 80px; margin-top: 16px; color: rgb(255, 210, 140); }
+.horloge { font-size: 150px; letter-spacing: 4px; -unity-font-style: bold; }
+.horloge-sonde { color: rgb(255, 170, 90); }
+.horloge-labo { color: rgb(140, 210, 255); }
+.petit { font-size: 76px; margin-top: 12px; }
+.bulle {
+    flex-grow: 1; padding: 30px 40px; justify-content: center;
+    background-color: rgba(250, 252, 255, 0.94); border-radius: 40px;
+}
+.bulle-texte { font-size: 70px; color: rgb(15, 25, 40); -unity-text-align: middle-center; }
+.ecran { flex-grow: 1; padding: 30px 40px; background-color: rgba(2, 10, 18, 0.9); border-width: 3px; border-color: rgba(120, 200, 255, 0.5); }
+.ecran-titre { font-size: 70px; letter-spacing: 10px; color: rgb(120, 200, 255); }
+.ecran-ligne { font-size: 52px; margin-top: 10px; color: rgb(170, 230, 200); }

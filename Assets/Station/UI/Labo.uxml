@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Labo.uss" />
+    <ui:VisualElement name="racine" class="racine" picking-mode="Ignore">
+        <ui:VisualElement name="cockpit" class="cockpit" picking-mode="Ignore" />
+        <ui:VisualElement name="consignes" class="consignes" picking-mode="Ignore">
+            <ui:Label name="consignes-titre" text="EXPÉRIENCE" class="consignes-titre" />
+            <ui:Label name="consignes-texte" text="1. ..." class="consignes-texte" />
+        </ui:VisualElement>
+        <ui:Label name="message" text="Message" class="message" picking-mode="Ignore" />
+        <ui:VisualElement name="viseur" class="viseur" picking-mode="Ignore" />
+        <ui:VisualElement name="resultat" class="resultat" picking-mode="Ignore">
+            <ui:Label name="resultat-titre" text="Résultat" class="resultat-titre" />
+            <ui:Label name="resultat-texte" text="..." class="resultat-texte" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-amarrage" class="hud-amarrage" picking-mode="Ignore">
+            <ui:Label text="AMARRAGE" class="hud-titre" />
+            <ui:Label name="am-distance" text="DISTANCE" class="hud-ligne" />
+            <ui:Label name="am-vitesse" text="APPROCHE" class="hud-ligne" />
+            <ui:Label name="am-omega-navette" text="ω NAVETTE" class="hud-ligne" />
+            <ui:Label name="am-omega-module" text="ω MODULE" class="hud-ligne" />
+            <ui:Label name="am-delta" text="Δω" class="hud-ligne hud-grand" />
+            <ui:VisualElement class="barre-omega">
+                <ui:VisualElement class="zone-verte" />
+                <ui:VisualElement name="curseur-omega" class="curseur-omega" />
+            </ui:VisualElement>
+            <ui:Label text="vitesse d'approche" class="hud-petit" />
+            <ui:VisualElement class="barre-vitesse">
+                <ui:VisualElement name="remplissage-vitesse" class="remplissage-vitesse" />
+                <ui:VisualElement class="limite-vitesse" />
+            </ui:VisualElement>
+            <ui:Label name="am-etat" text="" class="hud-etat" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bas" class="bas" picking-mode="Ignore">
+            <ui:VisualElement name="puissance" class="puissance" picking-mode="Ignore">
+                <ui:VisualElement class="puissance-cadre">
+                    <ui:VisualElement name="puissance-remplissage" class="puissance-remplissage" />
+                </ui:VisualElement>
+                <ui:Label name="puissance-info" text="" class="puissance-info" />
+            </ui:VisualElement>
+            <ui:Label name="invite" text="E : interagir" class="invite" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pause" class="pause">
+            <ui:Label text="PAUSE" class="pause-titre" />
+            <ui:Label text="Échap pour reprendre" class="pause-texte" />
+            <ui:Label text="ZQSD : se déplacer   Shift : courir   Espace : sauter   E : utiliser   Clic : lancer / tourner   H : robot guide" class="pause-texte" />
+        </ui:VisualElement>
+        <ui:VisualElement name="objectifs" class="objectifs" picking-mode="Ignore">
+            <ui:Label text="EXPÉRIENCES" class="objectifs-titre" />
+            <ui:Label name="obj-0" text="○  Gravité et lancer" class="objectif" />
+            <ui:Label name="obj-1" text="○  Construire un pont" class="objectif" />
+            <ui:Label name="obj-2" text="○  Amarrage et sas" class="objectif" />
+            <ui:Label name="obj-3" text="○  Dilatation du temps" class="objectif" />
+            <ui:Label name="obj-4" text="○  Circuit électrique" class="objectif" />
+            <ui:Label text="H : guide   Échap : pause" class="aide" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

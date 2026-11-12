@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Monde.uss" />
+    <ui:VisualElement class="panneau">
+        <ui:Label name="sas-pression" text="" class="titre" />
+        <ui:Label name="sas-porte" text="" class="valeur" style="color: rgb(255, 210, 140);" />
+        <ui:Label name="sas-ballon" text="" class="petit" />
+        <ui:Label name="sas-eau" text="" class="petit" />
+        <ui:Label name="sas-navette" text="" class="petit" />
+    </ui:VisualElement>
+</ui:UXML>

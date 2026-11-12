@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="InterfaceGravite.uss" />
+    <!-- Bande posée sur le bord de la table : un petit bouton devant chaque planète -->
+    <ui:VisualElement name="barre" class="barre">
+        <ui:Button name="btn-terre" text="Terre" class="bouton-planete" style="left: 75px;" />
+        <ui:Button name="btn-lune" text="Lune" class="bouton-planete" style="left: 425px;" />
+        <ui:Button name="btn-mars" text="Mars" class="bouton-planete" style="left: 750px;" />
+        <ui:Button name="btn-jupiter" text="Jupiter" class="bouton-planete" style="left: 1225px;" />
+        <ui:VisualElement name="infos" class="infos">
+            <ui:Label name="label-planete" text="Planète : -" class="info" />
+            <ui:Label name="label-gravite" text="g = -" class="info" />
+            <ui:Label name="label-capteur" text="Capteur : -" class="info" />
+            <ui:Label name="label-temps" text="Chute : -" class="info" />
+        </ui:VisualElement>
+        <ui:Button name="btn-lacher" text="Lâcher" class="bouton-action" />
+    </ui:VisualElement>
+</ui:UXML>

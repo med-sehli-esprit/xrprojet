@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Monde.uss" />
+    <ui:VisualElement class="bulle">
+        <ui:Label name="texte" text="..." class="bulle-texte" />
+    </ui:VisualElement>
+</ui:UXML>

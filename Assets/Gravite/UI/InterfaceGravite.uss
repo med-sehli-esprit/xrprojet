@@ -1,0 +1,55 @@
+/* Bande transparente : on ne voit que les boutons et le petit bloc d'infos */
+.barre {
+    width: 2250px;
+    height: 200px;
+}
+
+.bouton-planete {
+    position: absolute;
+    top: 40px;
+    width: 200px;
+    height: 80px;
+    font-size: 30px;
+    color: white;
+    background-color: rgb(35, 65, 105);
+    border-radius: 14px;
+}
+
+.bouton-planete:hover {
+    background-color: rgb(55, 95, 145);
+}
+
+.bouton-planete.selected {
+    background-color: rgb(30, 160, 220);
+}
+
+.bouton-action {
+    position: absolute;
+    left: 1800px;
+    top: 30px;
+    width: 250px;
+    height: 100px;
+    font-size: 34px;
+    color: white;
+    background-color: rgb(200, 90, 30);
+    border-radius: 50px;
+}
+
+.bouton-action:hover {
+    background-color: rgb(230, 115, 50);
+}
+
+.infos {
+    position: absolute;
+    left: 1460px;
+    top: 10px;
+    width: 320px;
+    padding: 8px;
+    background-color: rgba(10, 20, 35, 0.8);
+    border-radius: 10px;
+}
+
+.info {
+    font-size: 22px;
+    color: white;
+}

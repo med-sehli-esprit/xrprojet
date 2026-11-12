@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Monde.uss" />
+    <ui:VisualElement class="panneau">
+        <ui:Label name="horloge-labo" text="LABORATOIRE 00:00.0" class="horloge horloge-labo" />
+        <ui:Label name="horloge-sonde" text="SONDE 00:00.0" class="horloge horloge-sonde" />
+        <ui:Label name="rapport" text="" class="valeur" style="color: rgb(255, 210, 140);" />
+        <ui:Label name="facteur" text="" class="petit" />
+    </ui:VisualElement>
+</ui:UXML>

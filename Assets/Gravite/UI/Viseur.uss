@@ -1,0 +1,14 @@
+.ecran {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.viseur {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: white;
+    border-width: 2px;
+    border-color: black;
+}

@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Monde.uss" />
+    <ui:VisualElement class="ecran">
+        <ui:Label name="titre" text="STATION" class="ecran-titre" />
+        <ui:Label name="valeur" text="" class="ecran-ligne" />
+        <ui:Label name="mesure" text="" class="ecran-ligne" />
+    </ui:VisualElement>
+</ui:UXML>

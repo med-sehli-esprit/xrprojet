@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Monde.uss" />
+    <ui:VisualElement class="panneau">
+        <ui:Label name="titre" text="TITRE" class="titre" />
+        <ui:Label name="valeur" text="g = 9,81 m/s²" class="valeur" />
+        <ui:Label name="mesure" text="" class="mesure" />
+    </ui:VisualElement>
+</ui:UXML>
