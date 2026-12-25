@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ChemLab;
 
 // Ce que la scientifique peut lancer : la balle (expérience 1) et le satellite (expérience 2).
 // Chaque objet sait calculer sa vitesse de lancer et prédire sa trajectoire avec SA physique.
@@ -59,6 +60,32 @@ public class LanceurObjet : MonoBehaviour
             return;
         }
 
+        // Les objets de chimie se posent sur le socle vise, jamais en les lancant.
+        if (tenu is LabItem)
+        {
+            if (cameraTransform != null)
+            {
+                Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+                bool hitSocket = Physics.Raycast(ray, out RaycastHit hit, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+                RequirementSocket socket = hitSocket ? hit.collider.GetComponentInParent<RequirementSocket>() : null;
+                LabItem heldItem = (LabItem)tenu;
+                if (socket != null && socket.ExpectedItem == heldItem.Id && hit.distance <= 3.5f)
+                {
+                    PoserSurSocket(socket);
+                    return;
+                }
+                if (attackAction != null && attackAction.WasPressedThisFrame() && socket != null)
+                {
+                    PoserSurSocket(socket);
+                    return;
+                }
+                if (attackAction != null && attackAction.WasPressedThisFrame() && interfaceLabo != null)
+                    interfaceLabo.AfficherInvite("Visez le socle correspondant pour poser l'objet.");
+            }
+            return;
+        }
+        if (attackAction == null) return;
+
         // Début de la charge
         if (attackAction.WasPressedThisFrame())
         {
@@ -88,6 +115,14 @@ public class LanceurObjet : MonoBehaviour
     {
         if (tenu != null) tenu.Poser();
         Relacher();
+    }
+
+    public bool PoserSurSocket(RequirementSocket socket)
+    {
+        if (socket == null || !(tenu is LabItem item)) return false;
+        if (!socket.TryPlace(item)) return false;
+        Relacher();
+        return true;
     }
 
     private void Relacher()

@@ -68,11 +68,20 @@ public class JoueurInteraction : MonoBehaviour
         int n = Physics.OverlapSphereNonAlloc(centre, rayon, resultats, masqueInteraction, QueryTriggerInteraction.Collide);
         Interactable meilleur = null;
         float meilleureDistance = float.MaxValue;
+        // On privilegie l'objet vise par la camera : sur une paillasse chargee, le plus proche n'est pas forcement celui qu'on regarde
+        Camera cam = Camera.main;
+        Vector3 vue = cam != null ? cam.transform.forward : transform.forward; vue.y = 0f;
+        bool viser = vue.sqrMagnitude > 1e-4f; if (viser) vue.Normalize();
         for (int i = 0; i < n; i++)
         {
             Interactable it = resultats[i].GetComponentInParent<Interactable>();
             if (it == null || !it.Disponible) continue;
             float d = Vector3.Distance(centre, resultats[i].bounds.ClosestPoint(centre));
+            if (viser)
+            {
+                Vector3 dir = resultats[i].bounds.center - centre; dir.y = 0f;
+                if (dir.sqrMagnitude > 1e-4f) d += (1f - Vector3.Dot(vue, dir.normalized)) * 0.6f;
+            }
             if (d < meilleureDistance)
             {
                 meilleureDistance = d;
@@ -90,6 +99,8 @@ public class JoueurInteraction : MonoBehaviour
         motor.Arreter();
         motor.CanMove = false;
     }
+
+    public void QuitterCommande() { if (commande != null) commande.Quitter(); }
 
     public void TerminerCommande()
     {

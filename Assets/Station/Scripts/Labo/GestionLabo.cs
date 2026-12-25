@@ -39,6 +39,10 @@ public class GestionLabo : MonoBehaviour
     }
 
     public bool EstTerminee(Experience e) => terminees[(int)e];
+    public void ReafficherObjectifsPhysiques()
+    {
+        if (interfaceLabo != null) interfaceLabo.AfficherObjectifsPhysiques(terminees);
+    }
 
     public void Terminer(Experience e)
     {

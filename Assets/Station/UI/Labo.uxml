@@ -45,7 +45,7 @@
             <ui:Label text="ZQSD : se déplacer   Shift : courir   Espace : sauter   E : utiliser   Clic : lancer / tourner   H : robot guide" class="pause-texte" />
         </ui:VisualElement>
         <ui:VisualElement name="objectifs" class="objectifs" picking-mode="Ignore">
-            <ui:Label text="EXPÉRIENCES" class="objectifs-titre" />
+            <ui:Label name="objectifs-titre" text="EXPERIENCES" class="objectifs-titre" />
             <ui:Label name="obj-0" text="○  Gravité et lancer" class="objectif" />
             <ui:Label name="obj-1" text="○  Construire un pont" class="objectif" />
             <ui:Label name="obj-2" text="○  Amarrage et sas" class="objectif" />

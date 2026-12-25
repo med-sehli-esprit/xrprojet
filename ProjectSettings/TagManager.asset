@@ -8,6 +8,8 @@ TagManager:
   - Capteur
   - Balle
   - Table
+  - LabItem
+  - Droplet
   layers:
   - Default
   - TransparentFX

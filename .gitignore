@@ -12,3 +12,4 @@ MemoryCaptures/
 *.sln
 *.suo
 *.user
+/Recordings/

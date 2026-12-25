@@ -205,6 +205,17 @@ public class RobotAssistant : MonoBehaviour
         Dire("Suivez-moi : " + nomGuide + ".", 3f);
     }
 
+    public void GuiderVers(Transform cible, string explication)
+    {
+        if (cible == null || agent == null || !agent.isOnNavMesh) return;
+        if (etat == Etat.Rapporter) DetruireCharge();
+        else if (etat == Etat.Ramasser) Abandonner();
+        balleCible = null; objetCible = null;
+        cibleGuide = cible; nomGuide = "Laboratoire de chimie";
+        agent.SetDestination(cible.position); etat = Etat.Guider;
+        Dire(explication, 4f);
+    }
+
     private void MajGuider()
     {
         if (agent.pathPending || agent.remainingDistance > 0.6f) return;
@@ -217,6 +228,7 @@ public class RobotAssistant : MonoBehaviour
 
     private string ExplicationPour(Transform point)
     {
+        if (nomGuide == "Laboratoire de chimie") return "Le laboratoire de chimie est ici. Placez les prerequis, puis suivez le titrage sur la paillasse.";
         if (GestionLabo.Instance.NavetteAmarree && !GestionLabo.Instance.EstTerminee(Experience.Amarrage)
             && nomGuide == GestionLabo.NomsExperiences[(int)Experience.Amarrage])
             return ExplicationSas;

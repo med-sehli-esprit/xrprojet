@@ -16,6 +16,6 @@ Label { color: rgb(235, 242, 250); white-space: normal; }
     background-color: rgba(250, 252, 255, 0.94); border-radius: 40px;
 }
 .bulle-texte { font-size: 70px; color: rgb(15, 25, 40); -unity-text-align: middle-center; }
-.ecran { flex-grow: 1; padding: 30px 40px; background-color: rgba(2, 10, 18, 0.9); border-width: 3px; border-color: rgba(120, 200, 255, 0.5); }
-.ecran-titre { font-size: 70px; letter-spacing: 10px; color: rgb(120, 200, 255); }
-.ecran-ligne { font-size: 52px; margin-top: 10px; color: rgb(170, 230, 200); }
+.ecran { flex-grow: 1; padding: 12px 20px; background-color: rgba(2, 10, 18, 0.9); border-width: 2px; border-color: rgba(120, 200, 255, 0.5); }
+.ecran-titre { font-size: 52px; letter-spacing: 4px; color: rgb(120, 200, 255); }
+.ecran-ligne { font-size: 38px; margin-top: 4px; color: rgb(170, 230, 200); }

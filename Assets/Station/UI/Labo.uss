@@ -8,7 +8,7 @@ Label { color: rgb(230, 238, 245); -unity-font-style: normal; }
 }
 .objectifs-titre { font-size: 20px; letter-spacing: 6px; color: rgb(120, 200, 255); margin-bottom: 6px; }
 .objectif { font-size: 24px; margin: 2px 0; color: rgb(200, 210, 220); }
-.objectif.fait { color: rgb(140, 255, 190); }
+.objectif.fait { color: rgb(75, 235, 135); -unity-font-style: bold; }
 .aide { font-size: 18px; margin-top: 8px; color: rgb(140, 155, 170); }
 
 .message {

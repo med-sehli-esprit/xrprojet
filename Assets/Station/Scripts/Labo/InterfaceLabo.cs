@@ -14,6 +14,8 @@ public class InterfaceLabo : MonoBehaviour
     [SerializeField] private bool textesEcran = false;
 
     private VisualElement puissance, puissanceRemplissage, resultat, hudAmarrage, cockpit, viseur, pause, listeObjectifs;
+    private VisualElement objectifsChimie;
+    private Label objectifsTitre;
     private readonly Label[] objectifs = new Label[GestionLabo.NomsExperiences.Length];
     private Label amDistance, amVitesse, amOmegaNavette, amOmegaModule, amDelta, amEtat;
     private VisualElement curseurOmega, remplissageVitesse, consignes;
@@ -21,6 +23,8 @@ public class InterfaceLabo : MonoBehaviour
     private string consigneActuelle;
     private Coroutine coroutineMessage, coroutineResultat;
     private InputAction pauseAction;
+    private bool pauseActive;
+    private bool objectifsChimieActifs;
 
     void OnEnable()
     {
@@ -38,8 +42,13 @@ public class InterfaceLabo : MonoBehaviour
         viseur = root.Q("viseur");
         pause = root.Q("pause");
         listeObjectifs = root.Q("objectifs");
-        listeObjectifs.style.display = DisplayStyle.None;
+        listeObjectifs.style.display = DisplayStyle.Flex;
+        objectifsTitre = root.Q<Label>("objectifs-titre");
         for (int i = 0; i < objectifs.Length; i++) objectifs[i] = root.Q<Label>("obj-" + i);
+        objectifsChimie = new VisualElement();
+        objectifsChimie.name = "objectifs-chimie";
+        objectifsChimie.style.display = DisplayStyle.None;
+        listeObjectifs.Add(objectifsChimie);
         amDistance = root.Q<Label>("am-distance");
         amVitesse = root.Q<Label>("am-vitesse");
         amOmegaNavette = root.Q<Label>("am-omega-navette");
@@ -77,9 +86,16 @@ public class InterfaceLabo : MonoBehaviour
             Time.timeScale = enPause ? 0f : 1f;
             AudioListener.pause = enPause;
             pause.style.display = enPause ? DisplayStyle.Flex : DisplayStyle.None;
-            listeObjectifs.style.display = enPause ? DisplayStyle.Flex : DisplayStyle.None;
+            pauseActive = enPause;
+            listeObjectifs.style.display = DisplayStyle.Flex;
         }
     }
+
+    // Textes actuellement visibles : recopies sur le panneau VR (l'interface ecran n'apparait pas dans le casque)
+    public string TexteInvite => Visible(invite) ? invite.text : string.Empty;
+    public string TexteMessage => Visible(message) ? message.text : string.Empty;
+    public string TexteResultat => Visible(resultat) ? resultatTitre.text + "\n" + resultatTexte.text : string.Empty;
+    private static bool Visible(VisualElement e) => e != null && e.resolvedStyle.display == DisplayStyle.Flex && e.style.display != DisplayStyle.None;
 
     public void AfficherInvite(string texte)
     {
@@ -147,9 +163,39 @@ public class InterfaceLabo : MonoBehaviour
     {
         for (int i = 0; i < objectifs.Length; i++)
         {
+            if (objectifs[i] == null || i >= terminees.Length) continue;
             objectifs[i].text = (terminees[i] ? "✔  " : "○  ") + GestionLabo.NomsExperiences[i];
             objectifs[i].EnableInClassList("fait", terminees[i]);
         }
+    }
+
+    public void AfficherObjectifsChimie(string[] noms, bool[] terminees)
+    {
+        if (noms == null || terminees == null || objectifsChimie == null) return;
+        objectifsChimie.Clear();
+        objectifsChimie.style.display = DisplayStyle.Flex;
+        objectifsChimieActifs = true;
+        if (objectifsTitre != null) objectifsTitre.text = "CHIMIE - EXPERIENCES";
+        foreach (Label objectif in objectifs) if (objectif != null) objectif.style.display = DisplayStyle.None;
+        for (int i = 0; i < noms.Length; i++)
+        {
+            bool complete = i < terminees.Length && terminees[i];
+            Label label = new Label((complete ? "[x]  " : "[ ]  ") + noms[i]);
+            label.AddToClassList("objectif");
+            if (complete) label.AddToClassList("fait");
+            objectifsChimie.Add(label);
+        }
+        listeObjectifs.style.display = DisplayStyle.Flex;
+    }
+
+    public void AfficherObjectifsPhysiques(bool[] terminees)
+    {
+        objectifsChimieActifs = false;
+        if (objectifsTitre != null) objectifsTitre.text = "EXPERIENCES";
+        if (objectifsChimie != null) { objectifsChimie.Clear(); objectifsChimie.style.display = DisplayStyle.None; }
+        for (int i = 0; i < objectifs.Length; i++) if (objectifs[i] != null) objectifs[i].style.display = DisplayStyle.Flex;
+        MajObjectifs(terminees);
+        listeObjectifs.style.display = DisplayStyle.Flex;
     }
 
     public void AfficherHudAmarrage(bool visible)
