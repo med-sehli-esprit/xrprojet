@@ -31,7 +31,7 @@ namespace ChemLab.Manip
 
         public void Configure(Transform reading, TMPro.TMP_Text label, float radius) { display = reading; text = label; tubeRadius = radius; }
 
-        private void Awake() { vessel = GetComponent<Vessel>(); display.gameObject.SetActive(false); }
+        private void Awake() { vessel = GetComponent<Vessel>(); display.gameObject.SetActive(false); display.SetParent(null, true); }   // detachee : voir ProductLabel
 
         private void LateUpdate()
         {

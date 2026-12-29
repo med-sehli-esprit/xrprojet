@@ -59,7 +59,7 @@ namespace ChemLab.Manip
                 if (markHeight > heights[i - 1] && markHeight <= heights[i]) atMark = volumes[i - 1] + Frustum(heights[i - 1], markHeight, radii[i - 1], RadiusAt(markHeight));
             }
             for (int i = 0; i < volumes.Length; i++) volumes[i] *= nominalMl / atMark;
-            display.gameObject.SetActive(false);
+            display.gameObject.SetActive(false); display.SetParent(null, true);   // detachee : voir ProductLabel
             neck.selectFilters.Add(this); neck.hoverFilters.Add(this);
             neck.selectEntered.AddListener(a => { closure = ((Component)a.interactableObject).GetComponent<FlaskClosure>(); ApplyClosure(); ManipAudio.Play(ManipAudio.Kind.Click, neck.transform.position, .5f); });
             neck.selectExited.AddListener(_ => { closure = null; ApplyClosure(); });

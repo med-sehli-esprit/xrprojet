@@ -28,7 +28,12 @@ namespace ChemLab.Manip
 
         public void Configure(string name, bool mustRead, Transform label, GameObject infoCard) { product = name; required = mustRead; anchor = label; card = infoCard; }
 
-        private void Awake() { equipment = GetComponent<Equipment>(); card.SetActive(false); }
+        private void Awake()
+        {
+            equipment = GetComponent<Equipment>();
+            card.SetActive(false);
+            card.transform.SetParent(null, true);   // detachee de l'objet : une fois fermee, son texte n'a plus de maillage et l'emplacement XR, qui redessine l'objet et ses enfants, plantait
+        }
 
         private void LateUpdate()
         {
