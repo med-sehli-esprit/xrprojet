@@ -70,6 +70,74 @@ La scientifique Astra est jouée à la 3e personne, accompagnée du robot ARC-7.
   - La sonde devient rouge près de l'horizon (décalage vers le rouge).
 - **Réussite.** Le temps de la sonde passe 2 fois plus lentement pendant 3 s.
 
+## Annexe de chimie (réalité virtuelle)
+Salle au nord de la station, dans la même scène. But : apprendre à préparer et à réaliser une manipulation de chimie avec de vrais gestes, sans risque.
+
+C'est une simulation : une étape n'est validée que par le contenu réel du récipient (`Vessel`), pas par un bouton.
+
+### Commandes VR
+| Commande | Action |
+|---|---|
+| Stick gauche | se déplacer |
+| Stick droit | tourner par crans, se téléporter |
+| Grip | prendre / lâcher |
+| Gâchette | utiliser l'objet tenu (spatule, pissette, allumette, lampe UV) |
+| B / Y | valider, quitter, se lever de la chaise |
+
+- **Sans casque.** Le XR Device Simulator se lance pour tester au clavier et à la souris.
+- **Confort.** Une vignette réduit le champ de vision pendant le déplacement.
+
+### Préparation (commune à tous les postes)
+- **EPI.** Blouse, lunettes et gants : on les saisit et on les amène sur soi (`EpiItem`).
+- **Matériel.**
+  - On l'apporte de la réserve et on le pose sur les emplacements lumineux (`EquipmentSlot`, XR Socket).
+  - Un mauvais objet est refusé, avec une explication et une vibration.
+- **Étiquette de danger.** Prendre le flacon, tourner l'étiquette vers soi et l'approcher des yeux (`ProductLabel`, 7 produits).
+- **Gestes de dosage.**
+  - Verser en inclinant (`PourSpout`), peser à la spatule (`Spatula`, `Balance`).
+  - Lire le volume les yeux au niveau du ménisque (`MeniscusReading`) : trop haut ou trop bas, la valeur lue est fausse (parallaxe).
+- **Liquide renversé.** Il laisse une flaque, à essuyer en frottant avec l'éponge (`SpillPuddle`, `Sponge`).
+- **Guide.**
+  - Une flèche montre l'étape suivante (`ChemistryGuide`, `HintMarker`) et une fiche coche les étapes.
+  - Une assistante animée se déplace avec le NavMesh et explique (`LabAssistant`).
+  - « Recommencer » remet le poste à zéro.
+
+### Les 9 postes
+| Poste | Ce que fait le joueur | Ce qu'on observe |
+|---|---|---|
+| 0. Préparer une solution | peser 1,66 g de KI, dissoudre, rincer, compléter la fiole jaugée au trait, homogénéiser | 100 mL de KI à 0,10 mol/L : concentration obtenue et écart en % |
+| 1. Tests de flamme | nettoyer l'anse dans HCl, la tremper dans un sel, la passer dans la flamme | une couleur par métal ; retrouver le sel mystère X |
+| 2. Dentifrice d'éléphant | verser H₂O₂, savon et colorant, peser environ 2 g de KI, le dissoudre, tout verser | colonne de mousse chaude (réaction exothermique) |
+| 3. Sodium dans l'eau | poser l'écran, verser l'eau et la phénolphtaléine, lâcher le sodium à la pince | 2 Na + 2 H₂O → 2 NaOH + H₂ ; l'eau devient rose |
+| 4. Horloge à iode | verser la solution A puis la solution B | incolore, puis bleu-noir d'un coup (environ 10 s à 20 °C) |
+| 5. Précipités colorés | ajouter quelques gouttes de réactif dans 3 tubes | bleu (cuivre), rouille (fer), jaune d'or (plomb) |
+| 6. Chou rouge | verser le jus dans 4 tubes | une couleur par pH, de l'acide au basique |
+| 7. Feu tricolore | mélanger, laisser reposer, puis agiter | vert → rouge → jaune, et retour au vert |
+| 8. Électrolyse de l'eau | verser l'eau salée, allumer le générateur, approcher l'allumette du tube H₂ | 2 fois plus de H₂ que de O₂, puis « pop » |
+
+La solution préparée au poste 0 peut servir au poste 5.
+
+### Traces invisibles (lampe UV)
+- Un produit dangereux salit le gant, et le gant salit ensuite ce qu'il touche (`Contamination`, `UvTraces`).
+- Rien n'est annoncé : on éteint la lumière et la lampe UV montre les traces (`UvLamp`).
+- On nettoie à l'éponge et on change de gants (`GloveBox`).
+
+### Confort de la salle
+- **Chaises.** 6 chaises à roulettes : les attraper, les faire rouler, s'asseoir (`RollingChair`).
+- **Éclairage.** Interrupteur, intensité, blanc chaud ou froid (`LabLighting`, `WallSwitch`, `WristKnob`).
+- **Climatisation.** Consigne de 16 à 30 °C ; la salle s'en rapproche selon la loi de refroidissement de Newton (`AirConditioning`).
+
+### État au 29/12/2026
+- **Tests automatiques (gestes simulés, sans casque).** Les 9 postes vont jusqu'au bout et « Recommencer » fonctionne.
+  - Étiquettes, ménisque, flaques, solution, traces UV et confort : tous les contrôles passent.
+  - Tests EditMode du modèle chimique : 13 sur 13.
+  - Il reste 1 erreur console dans trois tests : Input System (test général, à revérifier avec un casque) et recherche de l'éditeur Unity (solution, traces UV), hors du jeu.
+- **Reste à faire.**
+  - Tester avec un vrai casque et faire un build Windows complet.
+  - Alléger le rendu : 42 lumières en temps réel et environ 1,9 million de triangles.
+  - Poste 0 : si on perd plus de 12 % du KI en le versant, l'étape reste bloquée sans explication.
+- **Ancienne version.** Le titrage HCl / NaOH décrit dans `README_CHEMLAB.md` n'est plus dans la scène ; son code est toujours dans le projet.
+
 ## Personnage, caméra, robot
 - **Chapitre 4.** `PlayerMotor` (CharacterController), `ThirdPersonCamera` (SphereCast, LateUpdate, visée au-dessus de l'épaule), `PlayerAnimator`.
   - Blend Tree Idle / Marche / Course.
@@ -91,3 +159,9 @@ La scientifique Astra est jouée à la 3e personne, accompagnée du robot ARC-7.
 - `Assets/Station/Scripts/Labo` : gestion, interface, robot, consignes, décor.
 - `Assets/Station/UI` : UXML / USS / PanelSettings.
 - `Assets/Station/Modeles`, `Personnages`, `Sons`, `Musique`, `Prefabs`, `Materiaux`, `Animations`.
+- `Assets/Scripts/Manip` : chimie, postes, récipients, réactions, outils, EPI.
+- `Assets/Scripts/VR` : rig XR, manettes, panneau VR.
+- `Assets/Scripts/Confort` : chaises, éclairage, climatisation.
+- `Assets/Scripts/Common`, `Core`, `Experiment` : objets partagés, modèle chimique, guide.
+- `Assets/Editor/ChemLab*.cs` : construction de l'annexe et tests (menu `Tools > Chemistry Lab`).
+- `Assets/Tests/EditMode` : tests du modèle chimique.
