@@ -135,7 +135,7 @@ La solution préparée au poste 0 peut servir au poste 5.
 - **Reste à faire.**
   - Tester avec un vrai casque et faire un build Windows complet.
   - Alléger le rendu : 42 lumières en temps réel et environ 1,9 million de triangles.
-  - Poste 0 : si on perd plus de 12 % du KI en le versant, l'étape reste bloquée sans explication.
+  - Poste 0 (corrigé le 30/12) : si on perd plus de 12 % du KI, la fiche l'explique et la flèche montre « Recommencer ». Le build du 30/12 date d'avant cette correction.
 - **Ancienne version.** Le titrage HCl / NaOH décrit dans `README_CHEMLAB.md` n'est plus dans la scène ; son code est toujours dans le projet.
 
 ## Personnage, caméra, robot

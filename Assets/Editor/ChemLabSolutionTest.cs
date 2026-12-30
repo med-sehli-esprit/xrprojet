@@ -51,7 +51,7 @@ public static class ChemLabSolutionTest
         if (EditorApplication.timeSinceStartup < resumeAt) return;
         bool more;
         try { more = routine.MoveNext(); } catch (System.Exception e) { Check(false, "Exception : " + e); more = false; }
-        if (more && EditorApplication.timeSinceStartup - startedAt < 150) { resumeAt = EditorApplication.timeSinceStartup + routine.Current; return; }
+        if (more && EditorApplication.timeSinceStartup - startedAt < 220) { resumeAt = EditorApplication.timeSinceStartup + routine.Current; return; }
         if (more) Check(false, "Test trop long, interrompu");
         Finish();
     }
@@ -210,6 +210,27 @@ public static class ChemLabSolutionTest
         st.ResetStation(); yield return 1.6f;
         Check(!st.Completed && st.Concentration <= 0f && bottle.Volume <= 0f && eq.Id == "solution-flacon" && flask.Vessel.Volume <= 0f && !flask.Stoppered && beaker.Volume <= 0f && water.Volume > 440f, "Recommencer : tout est vide et range");
         Check(new Component[] { beaker, wash, flask, funnel, stopper, spatula, rod, jar, bottle }.All(c => c.GetComponent<Equipment>().AtHome && c.transform.position.y > top - .02f), "Recommencer : chaque objet a sa place");
+
+        // ---- KI renverse : le poste doit l'expliquer et mener au bouton Recommencer
+        for (int k = 0; k < 40 && !At("verser le becher"); k++) { st.AutoStep(); yield return .6f; }
+        Check(At("verser le becher"), "Deuxieme essai : pret a verser dans la fiole");
+        float all = beaker.Volume; beaker.Draw(all * .08f); yield return 1.5f;
+        Check(!st.Lost && At("verser le becher"), "8 % perdus : on peut continuer");
+        beaker.Draw(all * .10f); yield return 1.5f;
+        Check(st.Lost && At("recommencer"), $"18 % perdus : consigne \"{st.StepText(Mathf.Max(0, st.CurrentStep))}\"");
+        Look(new Vector3(area.x, area.y + 1.6f, area.z - 2.6f), overview + Vector3.up * .5f); yield return .4f; ShotCamera("13_ki_perdu"); Look(head, overview);
+        st.NextTarget(out Transform arrow, out _);
+        StationResetButton again = arrow != null ? arrow.GetComponent<StationResetButton>() : null;
+        Check(again != null, "La fleche montre le bouton Recommencer");
+        if (again != null) again.Interagir(null);
+        yield return 1.6f;
+        Check(!st.Lost && beaker.Volume <= 0f && !At("recommencer"), "Le bouton montre est bien celui de ce poste : tout est remis a zero");
+        for (int k = 0; k < 60 && !At("deboucher"); k++) { st.AutoStep(); yield return .6f; }
+        Check(At("deboucher") && st.Concentration > .09f, $"Apres Recommencer, la preparation se refait : {st.Concentration:0.000} mol/L");
+        flask.Vessel.Draw(flask.Vessel.Volume - 4f); yield return 1.5f;
+        Check(st.Lost && At("recommencer"), "Fiole renversee avant de remplir le flacon : explique aussi");
+        st.ResetStation(); yield return 1.6f;
+        Check(!st.Lost && !st.Completed && !At("recommencer"), "Remise a zero finale");
     }
 
     private static void ShotCamera(string file)
