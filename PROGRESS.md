@@ -86,6 +86,17 @@ C'est une simulation : une étape n'est validée que par le contenu réel du ré
 
 - **Sans casque.** Le XR Device Simulator se lance pour tester au clavier et à la souris.
 - **Confort.** Une vignette réduit le champ de vision pendant le déplacement.
+- **Origine de suivi.** « Floor » : la hauteur vient du casque.
+
+### Mains, corps et saisie en VR (chapitres 6 et 7)
+- **Mains 3D (`VRHand`).** Elles remplacent le modèle des manettes.
+  - Un Blend Tree 1D `Grip` (0 = ouverte, 1 = fermée) lit `XRI Left/Right Interaction/Select Value`.
+  - Ce n'est pas du hand tracking. Une fois les gants enfilés, les mains portent des gants bleus.
+- **Corps (`VRBody`).** Le corps d'Astra, sans tête, suit le casque.
+  - Les bras rejoignent les mains (IK à deux os), les jambes marchent, les genoux plient quand on se baisse.
+- **Saisie (`SolidGrabTransformer`).** L'objet tenu glisse sur les paillasses et les murs au lieu de les traverser.
+  - On garde `Instantaneous` et non `Velocity Tracking` : le versement reste précis, et le bouchon ou l'entonnoir pris par un socket ne tremble pas.
+- **Reconstruire / tester.** Menu `Tools > Chemistry Lab` : « VR - Mains 3D, corps et saisie solide » et « Test mains, corps et saisie (Play) ».
 
 ### Préparation (commune à tous les postes)
 - **EPI.** Blouse, lunettes et gants : on les saisit et on les amène sur soi (`EpiItem`).
@@ -133,9 +144,9 @@ La solution préparée au poste 0 peut servir au poste 5.
   - Tests EditMode du modèle chimique : 13 sur 13.
   - Il reste 1 erreur console dans trois tests : Input System (test général, à revérifier avec un casque) et recherche de l'éditeur Unity (solution, traces UV), hors du jeu.
 - **Reste à faire.**
-  - Tester avec un vrai casque et faire un build Windows complet.
-  - Alléger le rendu : 42 lumières en temps réel et environ 1,9 million de triangles.
-  - Poste 0 (corrigé le 30/12) : si on perd plus de 12 % du KI, la fiche l'explique et la flèche montre « Recommencer ». Le build du 30/12 date d'avant cette correction.
+  - Tester avec un vrai casque, puis refaire le build Windows : celui du 31/12 n'a pas les mains 3D ni le corps.
+  - Alléger le rendu : 42 lumières en temps réel et environ 1,9 million de triangles. Mesure du 31/12 : la chimie n'en compte que 0,2 million ; le trou noir (0,53) et Neptune (0,24) pèsent le plus, côté physique.
+  - Poste 0 (corrigé le 30/12) : si on perd plus de 12 % du KI, la fiche l'explique et la flèche montre « Recommencer ».
 - **Ancienne version.** Le titrage HCl / NaOH décrit dans `README_CHEMLAB.md` n'est plus dans la scène ; son code est toujours dans le projet.
 
 ## Personnage, caméra, robot

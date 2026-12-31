@@ -12,7 +12,7 @@ namespace ChemLab.Manip
         private sealed class Spot { public Vector3 Local, Out; public float Radius, Strength; public Color Tint; }
 
         private readonly List<Spot> spots = new List<Spot>();
-        private readonly List<MeshRenderer> overlays = new List<MeshRenderer>();
+        private readonly List<Renderer> overlays = new List<Renderer>();
         private readonly List<Matrix4x4> toRoot = new List<Matrix4x4>();
         private static readonly Vector4[] positions = new Vector4[Max], tints = new Vector4[Max], dirs = new Vector4[Max];
         private static MaterialPropertyBlock block;
@@ -44,6 +44,17 @@ namespace ChemLab.Manip
                 var mats = new Material[f.sharedMesh.subMeshCount]; for (int i = 0; i < mats.Length; i++) mats[i] = material;
                 o.sharedMaterials = mats; o.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; o.receiveShadows = false; o.enabled = false;
                 overlays.Add(o); toRoot.Add(transform.worldToLocalMatrix * r.transform.localToWorldMatrix);
+            }
+            // main animee : le double partage ses os
+            foreach (SkinnedMeshRenderer r in GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (!r.enabled || r.sharedMesh == null) continue;
+                GameObject go = new GameObject("Trace UV"); go.layer = r.gameObject.layer; go.transform.SetParent(r.transform, false);
+                SkinnedMeshRenderer o = go.AddComponent<SkinnedMeshRenderer>();
+                o.sharedMesh = r.sharedMesh; o.bones = r.bones; o.rootBone = r.rootBone; o.localBounds = r.localBounds;
+                var mats = new Material[r.sharedMesh.subMeshCount]; for (int i = 0; i < mats.Length; i++) mats[i] = material;
+                o.sharedMaterials = mats; o.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; o.receiveShadows = false; o.enabled = false;
+                overlays.Add(o); toRoot.Add(transform.worldToLocalMatrix * r.localToWorldMatrix);
             }
         }
 

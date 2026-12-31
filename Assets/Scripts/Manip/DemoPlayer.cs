@@ -433,12 +433,21 @@ namespace ChemLab.Manip
             int step = st.CurrentStep;
             Quaternion r = hand.rotation;
             heldLocalTip = LiveLocal(false);
+            // outil tenu pointe en haut (pince, anse) : le retourner, sinon son manche devrait traverser la paillasse
+            if (held != null && held.GetComponent<HandTool>() is HandTool t0 && t0.Tip != null)
+            {
+                Vector3 axis = (t0.Tip.position - held.transform.position).normalized;
+                if (axis.y > .5f) r = Quaternion.FromToRotation(axis, (Vector3.down + Flat(cam.forward) * .35f).normalized) * r;
+            }
             Vector3 handFor(Vector3 p) => p - r * heldLocalTip;
             yield return Reach(handFor(point + Vector3.up * .1f), .6f, r);
-            yield return Reach(handFor(point), .5f, r);
             HandTool ht = held != null ? held.GetComponent<HandTool>() : null;
+            bool carried = ht is Spatula s0 && s0.LoadedG > 0f;
+            yield return Reach(handFor(point), .5f, r);
+            bool wasLoaded = carried;
             for (float t = 0f; t < 3f && st.CurrentStep == step; t += Time.deltaTime)
             {
+                if (ht is Spatula sp) { if (wasLoaded && sp.LoadedG <= 0f) break; wasLoaded = sp.LoadedG > 0f; }   // videe : ressortir, sinon elle reprend du solide
                 Vector3 wobble = new Vector3(Mathf.Sin(t * 6f), 0f, Mathf.Cos(t * 6f)) * .004f;
                 if (ht != null && ht.Tip != null) hand.position += (point + wobble - ht.Tip.position) * .25f;
                 else hand.position = handFor(point) + wobble;

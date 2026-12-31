@@ -32,6 +32,8 @@ public sealed class VRRig : MonoBehaviour
     [SerializeField] private float padDistanceFromSign = 1.55f;
     [SerializeField] private GameObject vignettePrefab;   // confort : vignette pendant la locomotion continue
 
+    [SerializeField] private Mesh bodyMesh;                // corps visible du joueur (scientifique sans tete ni mains)
+
     private Transform head;
     private Rigidbody playerBody;
     private InteractionLayerMask teleportLayer;
@@ -40,6 +42,7 @@ public sealed class VRRig : MonoBehaviour
     public void Configure(XROrigin xrOrigin, GameObject desktopCam, JoueurInteraction desktopPlayer, GameObject simulator)
     { origin = xrOrigin; desktopCamera = desktopCam; player = desktopPlayer; simulatorPrefab = simulator; }
     public void ConfigureVignette(GameObject prefab) { vignettePrefab = prefab; }
+    public void ConfigureBody(Mesh mesh) { bodyMesh = mesh; }
 
     private void Awake()
     {
@@ -100,6 +103,7 @@ public sealed class VRRig : MonoBehaviour
         Animator animator = player.GetComponentInChildren<Animator>();
         if (animator != null) animator.enabled = false;
         foreach (Renderer r in player.GetComponentsInChildren<Renderer>()) r.enabled = false;
+        if (animator != null && bodyMesh != null && head != null) VRBody.Attach(animator, bodyMesh, head, origin.transform, origin.GetComponentsInChildren<VRHand>(true));
         playerBody = player.GetComponent<Rigidbody>();
         if (playerBody == null) playerBody = player.gameObject.AddComponent<Rigidbody>();
         playerBody.isKinematic = true; playerBody.useGravity = false;

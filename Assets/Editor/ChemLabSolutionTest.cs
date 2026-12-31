@@ -103,7 +103,7 @@ public static class ChemLabSolutionTest
         Check(At("tarer"), "Etape tare");
         balance.Tare(); yield return .4f;
         Check(At("tarer"), "Tarer une balance vide ne suffit pas : il faut le becher dessus");
-        Take(G(beaker)); yield return .1f; Move(beaker.transform, balance.Pan.position + Vector3.up * .004f); yield return .1f; Drop(); yield return .8f;
+        Take(G(beaker)); yield return .1f; Move(beaker.transform, balance.Pan.position + Vector3.up * .004f); yield return .1f; Drop(); yield return .8f; for (int k = 0; k < 20 && Mathf.Abs(balance.Displayed - 45f) >= .1f; k++) yield return .1f;   // l'affichage se stabilise (premiere image lente)
         Check(Mathf.Abs(balance.Displayed - 45f) < .1f, $"Becher sur la balance : {balance.Displayed:0.00} g");
         balance.Tare(); yield return .8f;
         Check(At("peser"), $"Balance taree ({balance.Displayed:0.00} g)");
@@ -136,7 +136,8 @@ public static class ChemLabSolutionTest
         Check(beaker.Volume >= 39f && beaker.Volume < 45f && SpillPuddle.All.Count == 0, $"Gachette : {beaker.Volume:0} mL dans le becher, rien a cote");
         Move(wash.transform, new Vector3(area.x - .06f, top + .003f, area.z + .16f)); yield return .1f; Drop(); yield return .2f;
         Check(At("agitateur") && beaker.Contents.TotalUndissolved > 1f, $"Reste a dissoudre : {beaker.Contents.TotalUndissolved:0.00} g");
-        Take(G(rod)); yield return .1f; hand.transform.rotation = Quaternion.Euler(0f, 0f, -80f); yield return .1f;
+        Take(G(rod)); yield return .1f; hand.transform.position += Vector3.up * .25f; yield return .1f;   // lever avant d'incliner : la paillasse arrete l'objet tenu
+        hand.transform.rotation = Quaternion.Euler(0f, 0f, -80f); yield return .1f;
         Vector3 dip = beaker.Mouth.transform.position - Vector3.up * .05f; Move(rod.Tip, dip); yield return .2f;
         float left = beaker.Contents.TotalUndissolved; yield return .6f;
         Check(beaker.Contents.TotalUndissolved > left * .97f, "Agitateur immobile : presque rien ne se dissout");
@@ -145,7 +146,7 @@ public static class ChemLabSolutionTest
         Move(rod.Tip, new Vector3(area.x - .2f, top + .2f, area.z - .32f)); yield return .1f; hand.transform.rotation = Quaternion.identity; yield return .05f; Drop(); yield return .1f;
 
         // ---- transfert, rincage
-        Take(G(funnel)); yield return .1f; hand.transform.rotation = Quaternion.Euler(180f, 0f, 0f); yield return .1f; Move(funnel.transform, flask.Neck.transform.position + Vector3.up * .03f); yield return .3f; Drop(); yield return .6f;
+        Take(G(funnel)); yield return .1f; hand.transform.position += Vector3.up * .15f; yield return .1f; hand.transform.rotation = Quaternion.Euler(180f, 0f, 0f); yield return .1f; Move(funnel.transform, flask.Neck.transform.position + Vector3.up * .03f); yield return .3f; Drop(); yield return .6f;
         Check(flask.FunnelOn && At("verser le becher"), "Entonnoir pris par le col de la fiole");
         ShotCamera("06_entonnoir");
         for (int round = 0; round < 2; round++)
@@ -170,17 +171,18 @@ public static class ChemLabSolutionTest
         Take(G(wash)); yield return .1f; Move(wash.Nozzle, flask.Neck.transform.position + new Vector3(.006f, .03f, 0f)); yield return .1f;
         wash.Squeeze(true); for (int k = 0; k < 200 && flask.Vessel.Volume < 95f; k++) yield return .03f; wash.Squeeze(false); yield return 1.4f;
         Check(!flask.AtMark && flask.Reading, $"Sous le trait ({flask.Vessel.Volume:0.0} mL) : pas valide"); ShotCamera("08_sous_le_trait");
+        Look(flask.Mark + new Vector3(0f, .25f, -.35f), flask.Mark);   // yeux trop hauts pendant l'ajout : a hauteur du trait, une seconde suffit a valider la lecture
         for (int k = 0; k < 60 && flask.Vessel.Volume < 99.6f; k++) { wash.Squeeze(true); yield return .25f; wash.Squeeze(false); yield return .1f; }
-        Look(flask.Mark + new Vector3(0f, .25f, -.35f), flask.Mark); yield return 1.4f;
+        yield return 1.4f;
         bool high = flask.AtMark; float gap = flask.ApparentGapMm;
-        Look(flask.Mark + new Vector3(0f, .01f, -.4f), flask.Mark); yield return 1.4f;
+        Look(flask.Mark + new Vector3(0f, .01f, -.4f), flask.Mark); yield return 1.4f; for (int k = 0; k < 20 && !flask.AtMark; k++) yield return .1f;
         Check(flask.AtMark && !high && gap > 3f, $"Au trait par petites pressions : {flask.Vessel.Volume:0.0} mL (vu de haut on croyait {gap:0} mm au-dessus)"); ShotCamera("09_au_trait");
         Move(wash.transform, new Vector3(area.x - .06f, top + .003f, area.z + .16f)); yield return .1f; Drop(); yield return .4f;
 
         // ---- bouchon, homogeneisation, flacon
         Look(head, overview);
         Check(At("boucher la fiole"), "Etape bouchon");
-        Take(G(stopper)); yield return .1f; hand.transform.rotation = Quaternion.Euler(180f, 0f, 0f); yield return .1f; Move(stopper.transform, flask.Neck.transform.position + Vector3.up * .025f); yield return .3f; Drop(); yield return .6f;
+        Take(G(stopper)); yield return .1f; hand.transform.position += Vector3.up * .15f; yield return .1f; hand.transform.rotation = Quaternion.Euler(180f, 0f, 0f); yield return .1f; Move(stopper.transform, flask.Neck.transform.position + Vector3.up * .025f); yield return .3f; Drop(); yield return .6f;
         Check(flask.Stoppered, "Bouchon pris par le col");
         Take(G(flask)); yield return .1f; Move(flask.transform, new Vector3(area.x + .1f, top + .35f, area.z - .1f)); yield return .1f;
         float before = flask.Vessel.Volume;

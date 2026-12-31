@@ -260,7 +260,7 @@ namespace ChemLab.Manip
             bool dirty = g.Load >= MinLoad;
             if (g.Traces == null)
             {
-                if (!dirty || !on || g.Root.GetComponentInChildren<MeshRenderer>() == null) return;
+                if (!dirty || !on || g.Root.GetComponentInChildren<Renderer>() == null) return;
                 g.Traces = g.Root.gameObject.AddComponent<UvTraces>(); g.Traces.Build("Gant", traceMaterial);
             }
             g.Traces.Clear();
