@@ -84,7 +84,28 @@ C'est une simulation : une étape n'est validée que par le contenu réel du ré
 | Gâchette | utiliser l'objet tenu (spatule, pissette, allumette, lampe UV) |
 | B / Y | valider, quitter, se lever de la chaise |
 
-- **Sans casque.** Le XR Device Simulator se lance pour tester au clavier et à la souris.
+### Commandes sans casque (`PcMode`)
+Si aucun casque ne répond au démarrage, on joue au clavier et à la souris (dans l'éditeur : après un premier clic dans la vue Game). Avec un casque, rien ne change.
+
+| Commande | Action |
+|---|---|
+| Z Q S D (Maj) | marcher (courir) |
+| Souris | regarder ; le point au centre vise |
+| Clic gauche | prendre, poser, appuyer sur un bouton, s'asseoir |
+| Molette | pencher un récipient ; monter ou descendre un outil |
+| Maj + molette | monter ou descendre un récipient |
+| Clic droit | gâchette de l'objet tenu (pissette : maintenir) |
+| F | lire l'étiquette de l'objet tenu ; sinon, se pencher vers ce qu'on regarde (ménisque, trait de jauge) |
+| R | agiter ; retourner la fiole bouchée |
+| C / V | baisser / lever les yeux (lire un ménisque) |
+| F1 | démo du poste devant soi (1 à 8) ; F1 l'arrête |
+| Espace / E | se lever / machines de la station |
+
+- **Gestes.** L'objet tenu va là où l'on regarde ; la main se place au-dessus du récipient visé. Verser, prélever, tremper et agiter passent par les mêmes objets et les mêmes règles qu'en VR.
+- **Retour au simulateur XRI.** Décocher `pcModeWithoutHeadset` sur `VRRig`.
+- **Test.** `Tools/Chemistry Lab/Test mode clavier-souris (Play)` ; postes à jouer dans `Temp/pcmode.txt` (ex. `1,2`).
+
+### Confort et suivi
 - **Confort.** Une vignette réduit le champ de vision pendant le déplacement.
 - **Origine de suivi.** « Floor » : la hauteur vient du casque.
 
@@ -144,7 +165,7 @@ La solution préparée au poste 0 peut servir au poste 5.
   - Tests EditMode du modèle chimique : 13 sur 13.
   - Il reste 1 erreur console dans trois tests : Input System (test général, à revérifier avec un casque) et recherche de l'éditeur Unity (solution, traces UV), hors du jeu.
 - **Reste à faire.**
-  - Tester avec un vrai casque, puis refaire le build Windows : celui du 31/12 n'a pas les mains 3D ni le corps.
+  - Tester avec un vrai casque (jamais fait) : ce PC n'a pas de runtime OpenXR actif, il faut Quest Link ou SteamVR.
   - Alléger le rendu : 42 lumières en temps réel et environ 1,9 million de triangles. Mesure du 31/12 : la chimie n'en compte que 0,2 million ; le trou noir (0,53) et Neptune (0,24) pèsent le plus, côté physique.
   - Poste 0 (corrigé le 30/12) : si on perd plus de 12 % du KI, la fiche l'explique et la flèche montre « Recommencer ».
 - **Ancienne version.** Le titrage HCl / NaOH décrit dans `README_CHEMLAB.md` n'est plus dans la scène ; son code est toujours dans le projet.

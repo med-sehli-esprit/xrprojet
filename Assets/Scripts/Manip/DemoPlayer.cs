@@ -31,6 +31,29 @@ namespace ChemLab.Manip
     {
         public static DemoPlayer Instance { get; private set; }
         public static string Status = "";
+        public static bool Running => Instance != null && Instance.busy;
+
+        /// <summary>Arrete la demo en cours : l'objet tenu retourne d'ou il vient, le joueur reprend la main.</summary>
+        public static void Stop()
+        {
+            if (!Running) return;
+            Instance.StopAllCoroutines();
+            XRGrabInteractable g = Instance.held;
+            if (Instance.demoHand != null)
+            {
+                IXRSelectInteractable s = g;
+                Instance.Release();
+                if (s != null && Instance.demoHand.IsSelecting(s)) Instance.demoHand.interactionManager.SelectExit((IXRSelectInteractor)Instance.demoHand, s);
+            }
+            if (g != null && g.gameObject.activeInHierarchy)
+            {
+                Rigidbody rb = g.GetComponent<Rigidbody>();
+                g.transform.SetPositionAndRotation(Instance.heldHome, Instance.heldHomeRot); rb.position = Instance.heldHome; rb.rotation = Instance.heldHomeRot;
+                if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+            }
+            Instance.busy = false;
+            Log("arretee");
+        }
 
         private Transform cam, hand, room;
         private DemoHand demoHand;
@@ -60,7 +83,7 @@ namespace ChemLab.Manip
                 if (prefix != "all" && !st.Title.StartsWith(prefix)) continue;
                 yield return PlayStation(st);
             }
-            yield return Walk(new Vector3(0f, 0f, 2.5f));
+            if (!PcMode.On) yield return Walk(new Vector3(0f, 0f, 2.5f));   // au clavier, le joueur reste devant le poste
             busy = false;
         }
 
@@ -90,7 +113,8 @@ namespace ChemLab.Manip
             GameObject h = new GameObject("Main de demo");
             h.transform.SetParent(hand, false);
             demoHand = h.AddComponent<DemoHand>();
-            cam.position = Room(new Vector3(2.4f, 1.6f, -4.3f)); cam.rotation = Quaternion.LookRotation(Vector3.forward);
+            if (!PcMode.On) cam.position = Room(new Vector3(2.4f, 1.6f, -4.3f));
+            if (!PcMode.On) cam.rotation = Quaternion.LookRotation(Vector3.forward);
             hand.position = HandRest();
             return true;
         }

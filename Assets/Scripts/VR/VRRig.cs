@@ -17,7 +17,7 @@ using UnityEngine.XR.Management;
 /// Mode VR (XR Interaction Toolkit) : remplace la scientifique 3e personne par le rig XR.
 /// - locomotion continue (stick gauche), rotation par crans et teleportation (stick droit) ;
 /// - saisie des objets (XR Grab), ancrage sur les emplacements (XR Socket), postes utilisables au rayon ;
-/// - sans casque branche, le XR Device Simulator est instancie pour tester au clavier/souris.
+/// - sans casque branche : mode clavier/souris simple (PcMode) ; le XR Device Simulator reste la jusqu'au premier clic dans l'editeur.
 /// La logique du laboratoire n'est pas dupliquee : le joueur bureau reste present (invisible) et suit la tete.
 /// </summary>
 [DefaultExecutionOrder(-1000)]
@@ -29,6 +29,7 @@ public sealed class VRRig : MonoBehaviour
     [SerializeField] private JoueurInteraction player;
     [SerializeField] private GameObject simulatorPrefab;
     [SerializeField] private bool simulatorWithoutHeadset = true;
+    [SerializeField] private bool pcModeWithoutHeadset = true;   // decocher pour garder le XR Device Simulator
     [SerializeField] private float padDistanceFromSign = 1.55f;
     [SerializeField] private GameObject vignettePrefab;   // confort : vignette pendant la locomotion continue
 
@@ -84,8 +85,9 @@ public sealed class VRRig : MonoBehaviour
         yield return null;   // OpenXR est initialise au demarrage : on sait maintenant si un casque repond
         XRGeneralSettings settings = XRGeneralSettings.Instance;
         bool headset = settings != null && settings.Manager != null && settings.Manager.activeLoader != null;
-        if (!headset && simulatorWithoutHeadset && simulatorPrefab != null) Instantiate(simulatorPrefab);
-        Debug.Log(headset ? "[VR] Casque detecte : mode VR." : "[VR] Aucun casque : XR Device Simulator actif (clavier/souris).");
+        GameObject simulator = !headset && simulatorWithoutHeadset && simulatorPrefab != null ? Instantiate(simulatorPrefab) : null;
+        if (!headset && pcModeWithoutHeadset) gameObject.AddComponent<PcMode>().Configure(origin, player, simulator);
+        Debug.Log(headset ? "[VR] Casque detecte : mode VR." : "[VR] Aucun casque : clavier et souris.");
 
         VRHud.Create(head, player != null ? player.Interface : null);
         BuildTeleportation();

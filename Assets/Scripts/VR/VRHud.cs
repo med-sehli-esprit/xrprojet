@@ -88,8 +88,8 @@ public sealed class VRHud : MonoBehaviour
     private string Compose()
     {
         System.Text.StringBuilder sb = new System.Text.StringBuilder();
-        if (Time.time < confirmUntil && !string.IsNullOrEmpty(confirmText)) sb.Append("<color=#6EF08C>").Append(confirmText).Append("</color>\n");
-        string invite = hovered != null && hovered.isActiveAndEnabled ? hovered.Invite : (ui != null ? ui.TexteInvite : string.Empty);
+        if (Time.time < confirmUntil && !string.IsNullOrEmpty(confirmText)) sb.Append("<color=#6EF08C>").Append(PcWording(confirmText)).Append("</color>\n");
+        string invite = hovered != null && hovered.isActiveAndEnabled ? hovered.Invite : (ui != null && !PcMode.On ? ui.TexteInvite : string.Empty);
         if (!string.IsNullOrEmpty(invite)) sb.Append("<color=#7FE7F2>").Append(Wrap(VRWording(invite), 60)).Append("</color>\n");
         if (ui != null)
         {
@@ -102,7 +102,9 @@ public sealed class VRHud : MonoBehaviour
     }
 
     /// <summary>Les invites ecrites pour le clavier deviennent des consignes manette.</summary>
-    private static string VRWording(string s) => s.Replace("E : ", "Grip : ").Replace("(Maj : goutte a goutte)", "(A maintenu : goutte a goutte)");
+    private static string VRWording(string s) => PcMode.On ? (hovered != null ? s.Replace("E : ", "Clic : ") : s) : s.Replace("E : ", "Grip : ").Replace("(Maj : goutte a goutte)", "(A maintenu : goutte a goutte)");
+
+    private static string PcWording(string s) => PcMode.On ? s.Replace("gachette", "clic droit").Replace("Gachette", "Clic droit").Replace("B / Y", "Espace") : s;
 
     private static string StripColors(string s) => System.Text.RegularExpressions.Regex.Replace(s, "<.*?>", string.Empty);
 

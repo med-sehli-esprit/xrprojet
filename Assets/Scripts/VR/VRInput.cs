@@ -10,10 +10,13 @@ public static class VRInput
     /// <summary>Vrai quand le rig XR remplace le joueur bureau.</summary>
     public static bool Active { get; set; }
 
-    public static bool RightPrimary => Button(XRController.rightHand, "primaryButton", false);
-    public static bool LeftPrimary => Button(XRController.leftHand, "primaryButton", false);
+    /// <summary>Memes boutons au clavier (mode sans casque, voir PcMode).</summary>
+    public static bool PcPrimary, PcSecondary, PcBack;
+
+    public static bool RightPrimary => PcPrimary || Button(XRController.rightHand, "primaryButton", false);
+    public static bool LeftPrimary => PcSecondary || Button(XRController.leftHand, "primaryButton", false);
     /// <summary>B ou Y : valider / quitter une commande.</summary>
-    public static bool BackPressed => Button(XRController.rightHand, "secondaryButton", true) || Button(XRController.leftHand, "secondaryButton", true);
+    public static bool BackPressed => PcBack || Button(XRController.rightHand, "secondaryButton", true) || Button(XRController.leftHand, "secondaryButton", true);
 
     private static bool Button(XRController controller, string name, bool thisFrame)
     {
